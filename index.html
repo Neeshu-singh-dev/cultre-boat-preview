@@ -10,6 +10,8 @@
 
 
 
+    <link rel="preload" as="image" href="Media/dual-scroll-slider-images/archway-look-01.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="Media/dual-scroll-slider-images/archway-look-02.webp" fetchpriority="high">
 </head>
 <body class="home-page">
   <div class="page-loader" role="status" aria-label="Loading page" hidden>
@@ -20,7 +22,7 @@
     </div>
     <span class="page-loader-count" aria-hidden="true">1</span>
   </div>
-  <script src="loader.js?v=2"></script>
+  <script src="loader.js?v=3"></script>
   <header class="custom-header">
     <a class="custom-header-items" href="index.html" aria-label="Cultre Boat home">
       <img src="Media/imgi_1_Vector%204.png" alt="">
@@ -59,7 +61,7 @@
             <div class="swiper left-slide">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <img decoding="async" fetchpriority="high" src="Media/dual-scroll-slider-images/archway-look-01.webp" width="787" height="1181" alt="">
+                        <img data-opening-gallery-image loading="eager" fetchpriority="high" decoding="async" src="Media/dual-scroll-slider-images/archway-look-01.webp" width="787" height="1181" alt="">
                     </div>
                     <div class="swiper-slide">
                         <img decoding="async" loading="eager" src="Media/dual-scroll-slider-images/bridal-look-02.webp" width="803" height="1183" alt="">
@@ -118,7 +120,7 @@
             <div class="swiper right-slide">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <img decoding="async" loading="lazy" src="Media/dual-scroll-slider-images/archway-look-02.webp" width="787" height="1181" alt="">
+                        <img data-opening-gallery-image loading="eager" fetchpriority="high" decoding="async" src="Media/dual-scroll-slider-images/archway-look-02.webp" width="787" height="1181" alt="">
                     </div>
                     <div class="swiper-slide">
                         <img decoding="async" loading="lazy" src="Media/dual-scroll-slider-images/bridal-look-01.webp" width="803" height="1183" alt="">
@@ -172,7 +174,7 @@
                         <img decoding="async" loading="eager" src="Media/dual-scroll-slider-images/street-style-01.jpg" width="720" height="1280" alt="">
                     </div>
                     <div class="swiper-slide">
-                        <img decoding="async" fetchpriority="high" src="Media/dual-scroll-slider-images/yellow-look-02.webp" width="640" height="944" alt="">
+                        <img decoding="async" loading="lazy" src="Media/dual-scroll-slider-images/yellow-look-02.webp" width="640" height="944" alt="">
                     </div>
                 </div>
             </div>
@@ -208,6 +210,6 @@
 
 
 <script defer src="script.js?v=10"></script>
-<script defer src="homepage-water.js?v=22"></script>
+<script defer src="homepage-water.js?v=23"></script>
 </body>
 </html>
