@@ -13,7 +13,7 @@ if (gallery) {
         entry.target.loading = 'eager';
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: '900px 0px' });
+    }, { root: viewport, rootMargin: '900px 0px' });
 
     viewport.querySelectorAll('[data-gallery-preview][loading="lazy"]').forEach((image) => {
       galleryImageLoader.observe(image);
