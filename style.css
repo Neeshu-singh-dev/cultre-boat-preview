@@ -272,8 +272,9 @@ body:has(> .custom-header) { margin: 0; }
     cursor: grabbing;
   }
 
-  .pr-page:has(:is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper:hover) .homepage-cursor {
-    display: none;
+  .pr-page.has-homepage-cursor:has(:is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper:hover) .homepage-cursor {
+    --cursor-ring-scale: 0.8;
+    --cursor-ring-color: #2788e8;
   }
 }
 
