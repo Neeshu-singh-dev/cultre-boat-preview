@@ -107,6 +107,7 @@
       'uniform float time;',
       'uniform vec3 ripples[4];',
       'uniform vec4 photoRect;',
+      'uniform float photoZoom;',
       'uniform sampler2D photo;',
       'uniform sampler2D normals;',
       'void main() {',
@@ -127,7 +128,8 @@
       '  vec2 edge = min(imageUV, 1.0 - imageUV) * photoRect.zw * size;',
       '  float coverage = smoothstep(-0.6, 0.6, min(edge.x, edge.y));',
       '  if (coverage <= 0.0) discard;',
-      '  vec3 color = texture2D(photo, vec2(imageUV.x, 1.0 - imageUV.y)).rgb * 0.72;',
+      '  vec2 sampleUV = (imageUV - 0.5) / photoZoom + 0.5;',
+      '  vec3 color = texture2D(photo, vec2(sampleUV.x, 1.0 - sampleUV.y)).rgb * 0.72;',
       '  gl_FragColor = vec4(color * coverage, coverage);',
       '}'
     ].join('\n')));
@@ -138,6 +140,9 @@
     const photoTime = gl.getUniformLocation(photoProgram, 'time');
     const photoRipples = gl.getUniformLocation(photoProgram, 'ripples[0]');
     const photoRect = gl.getUniformLocation(photoProgram, 'photoRect');
+    const photoZoom = gl.getUniformLocation(photoProgram, 'photoZoom');
+    const zoomByPhoto = new WeakMap();
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)');
     const upload = document.createElement('canvas');
     const uploadContext = upload.getContext('2d');
     gl.useProgram(photoProgram);
@@ -314,6 +319,11 @@
         gl.scissor(x, y, right - x, top - y);
         gl.uniform4f(photoRect, rect.left / viewportWidth, (viewportHeight - rect.bottom) / viewportHeight,
           rect.width / viewportWidth, rect.height / viewportHeight);
+        const targetZoom = canHover.matches && photo.matches(':hover') ? 1.045 : 1;
+        const currentZoom = zoomByPhoto.get(photo) ?? 1;
+        const zoom = currentZoom + (targetZoom - currentZoom) * 0.16;
+        zoomByPhoto.set(photo, zoom);
+        gl.uniform1f(photoZoom, zoom);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         current.add(photo);
         if (!drawnPhotos.has(photo)) photo.classList.add('is-water-photo');
