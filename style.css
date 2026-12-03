@@ -261,6 +261,22 @@ body:has(> .custom-header) { margin: 0; }
 .homepage-cursor { display: contents; }
 .homepage-cursor[hidden] { display: none; }
 
+@media (any-pointer: fine) {
+  .pr-page :is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper,
+  .pr-page :is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper * {
+    cursor: grab;
+  }
+
+  .pr-page :is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper:active,
+  .pr-page :is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper:active * {
+    cursor: grabbing;
+  }
+
+  .pr-page:has(:is(.pr-celebrity-swiper, .custom-cinema-slideshow__swiper).swiper-initialized > .swiper-wrapper:hover) .homepage-cursor {
+    display: none;
+  }
+}
+
 .homepage-cursor::before,
 .homepage-cursor::after {
   content: '';
