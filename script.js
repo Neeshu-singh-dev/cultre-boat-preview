@@ -4,6 +4,21 @@ if (gallery) {
   const viewport = gallery.querySelector('.custom-dual-scroll-slider-viewport');
   const leftTrack = gallery.querySelector('.left-slide .swiper-wrapper');
   const rightTrack = gallery.querySelector('.right-slide .swiper-wrapper');
+
+  // Start the full image request before its slide enters either track's viewport.
+  if ('IntersectionObserver' in window) {
+    const galleryImageLoader = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.loading = 'eager';
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '900px 0px' });
+
+    viewport.querySelectorAll('[data-gallery-preview][loading="lazy"]').forEach((image) => {
+      galleryImageLoader.observe(image);
+    });
+  }
   const textSlides = [...viewport.querySelectorAll('.custom-text-slider__slide')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const textPoses = [
