@@ -30,15 +30,7 @@
   }
 
   const fallback = window.setTimeout(reveal, maximumWait);
-  if (document.body.classList.contains('home-page')) {
-    loaded = false;
-    document.addEventListener('DOMContentLoaded', () => {
-      const openingImages = [...document.querySelectorAll('[data-opening-gallery-image]')];
-      Promise.allSettled(openingImages.map((image) => image.decode())).then(() => { loaded = true; });
-    }, { once: true });
-  } else {
-    document.addEventListener('DOMContentLoaded', () => { loaded = true; }, { once: true });
-  }
+  document.addEventListener('DOMContentLoaded', () => { loaded = true; }, { once: true });
   loader.hidden = false;
   frame = requestAnimationFrame(update);
 })();
