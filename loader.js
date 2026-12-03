@@ -6,7 +6,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = performance.now();
   const maximumWait = 3000;
-  let loaded = document.readyState === 'complete';
+  let loaded = document.readyState !== 'loading';
   let frame;
 
   function reveal() {
@@ -30,7 +30,7 @@
   }
 
   const fallback = window.setTimeout(reveal, maximumWait);
-  window.addEventListener('load', () => { loaded = true; }, { once: true });
+  document.addEventListener('DOMContentLoaded', () => { loaded = true; }, { once: true });
   loader.hidden = false;
   frame = requestAnimationFrame(update);
 })();

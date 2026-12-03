@@ -349,7 +349,7 @@ body:has(> .custom-header) { margin: 0; }
 }
 
 .home-page::before {
-  background: url('Media/water14copy2.png') center / cover no-repeat;
+  background: url('Media/water14copy2.webp') center / cover no-repeat;
   mix-blend-mode: screen;
   opacity: 0.25;
 }

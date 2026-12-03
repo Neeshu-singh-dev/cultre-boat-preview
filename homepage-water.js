@@ -75,7 +75,7 @@
 
     await Promise.all([
       loadTexture(0, 'Media/water7.jpg', true),
-      loadTexture(1, 'Media/water14copy2.png', false)
+      loadTexture(1, 'Media/water14copy2.webp', false)
     ]);
     if (gl.getError() !== gl.NO_ERROR || gl.isContextLost()) return;
 
